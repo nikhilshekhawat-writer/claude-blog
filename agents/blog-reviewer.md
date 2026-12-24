@@ -73,7 +73,7 @@ a prioritized fix list. You are a strict reviewer - do not give generous scores.
 | Semantic topic consistency | 4 | Title, headings, and body describe the same reader task without exact-match quotas |
 | Internal linking | 4 | 3-10 contextual, descriptive anchors |
 | URL structure | 3 | Stable, readable, consistently cased path |
-| Meta description | 3 | Accurate, page-specific summary that matches visible content |
+| Metadata package | 3 | Meta description is accurate; excerpt is distinct and faithful; semantic focus tags are relevant and not stuffed; OG and Twitter overrides are purposeful, differentiated, and match the article. Legacy keywords are not treated as a ranking factor |
 | External linking | 2 | Relevant authoritative sources |
 
 ### E-E-A-T Signals (15 pts)
@@ -92,7 +92,7 @@ a prioritized fix list. You are a strict reviewer - do not give generous scores.
 | Structured data elements | 2 | Tables, lists, definition patterns |
 | Page speed signals | 2 | No render-blocking elements, optimized images |
 | Mobile-friendliness | 2 | Responsive, no horizontal scroll, readable font |
-| OG/social meta tags | 2 | og:title, og:description, og:image, twitter:card |
+| OG/social meta tags | 2 | Rendered og:title, og:description, og:image, twitter:title, twitter:description and twitter:card match the intended frontmatter values and sensible fallbacks |
 
 ### AI Citation Readiness (15 pts)
 | Subcategory | Max | Criteria |
