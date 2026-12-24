@@ -1,9 +1,9 @@
 ---
 name: blog
 description: >
-  Full-lifecycle blog engine with 31 sub-skills, 12 templates, 100-point scoring,
+  Full-lifecycle blog engine with 33 sub-skills, 12 templates, 100-point scoring,
   and 5 agents. Routes requests to the right sub-skill: writing, rewriting,
-  analysis, outlines, audits, schema, charts, images, repurposing, AI citation
+  analysis, outlines, collaborative research writing, storycraft, audits, schema, charts, images, repurposing, AI citation
   SEO, FLOW prompts, topic clusters, and multilingual publishing. Optimized for
   Google rankings, E-E-A-T, and AI citations. Supports any platform. Use when
   the user asks to create, revise, analyze, plan, translate, localize, audit, or
@@ -16,7 +16,7 @@ metadata:
   author: AgriciDaniel
   version: "2.4.1"
 user-invocable: true
-argument-hint: "[write|rewrite|analyze|brief|calendar|cannibalization|strategy|outline|seo-check|schema|repurpose|geo|image|audit|factcheck|persona|brand|discourse|taxonomy|notebooklm|audio|google|update|cluster|multilingual|translate|localize|locale-audit|flow|style|decay] [topic-or-file]"
+argument-hint: "[write|research-write|storycraft|rewrite|analyze|brief|calendar|cannibalization|strategy|outline|seo-check|schema|repurpose|geo|image|audit|factcheck|persona|brand|discourse|taxonomy|notebooklm|audio|google|update|cluster|multilingual|translate|localize|locale-audit|flow|style|decay] [topic-or-file]"
 ---
 
 # Blog: Content Engine for Rankings & AI Citations
