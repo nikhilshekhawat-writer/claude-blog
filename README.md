@@ -3,7 +3,7 @@
   AI blog writer that researches current sources, writes answer-first posts, checks on-page SEO, scores every post
   out of 100 with an independent reviewer and runs five delivery gates. Google rankings and AI citations (GEO) in
   ChatGPT, Perplexity, Gemini and Google AI Overviews, Schema.org, fact-checking, topic clusters, multilingual
-  hreflang publishing, images and audio. 32 skills, 30 commands, 5 agents. MIT licensed.
+  hreflang publishing, images and audio. 34 skills, 32 commands, 5 agents. MIT licensed.
 -->
 
 <img src="assets/readme/hero.svg" width="1200" height="420" alt="claude-blog hero: in Claude Code you type /blog write with a topic, the bots search the web, tag tier 1 to 3 sources and throw a clickbait page in the trash, and a blog post writes itself line by line. The blog-reviewer scores it 87 with one P0 for an unsourced statistic, the green bot slaps on a source as citation [1], the score climbs to 94, all five delivery gates open and the post is delivered, ready for Google and AI answers." />
@@ -126,15 +126,17 @@ The platform is detected for you (Next.js MDX, Astro, Hugo, Jekyll, WordPress, G
 
 ## Commands
 
-<img src="assets/readme/map.svg" width="1200" height="420" alt="claude-blog commands map: the three Claude Code bots walk a small publishing town with six stops, from writing a blog post to planning, quality checks, Google and AI answers, languages and media, and tick off all 30 /blog commands in the parchment log." />
+<img src="assets/readme/map.svg" width="1200" height="420" alt="claude-blog commands map: the three Claude Code bots walk a small publishing town with six stops, from writing a blog post to planning, quality checks, Google and AI answers, languages and media, and tick off all 32 /blog commands in the parchment log." />
 
-30 commands in six groups. Open one to see what is inside; the full reference is in [`docs/COMMANDS.md`](docs/COMMANDS.md).
+32 commands in six groups. Open one to see what is inside; the full reference is in [`docs/COMMANDS.md`](docs/COMMANDS.md).
 
 <details>
-<summary><b>Write and shape</b> (7 commands)</summary>
+<summary><b>Write and shape</b> (9 commands)</summary>
 <br />
 
 - <code>/blog write &lt;topic&gt;</code>: A new post: researched, written, reviewed and gated
+- <code>/blog research-write &lt;topic&gt;</code>: Collaborative research, official-source-first citations, approved outline and section-by-section drafting
+- <code>/blog storycraft &lt;topic or draft&gt;</code>: Original angles, narrative design, active-voice edits and constructive feedback
 - <code>/blog rewrite &lt;file&gt;</code>: Improve an existing post with sourced statistics (alias <code>/blog update</code>)
 - <code>/blog outline &lt;topic&gt;</code>: An outline shaped by what already ranks
 - <code>/blog brief &lt;topic&gt;</code>: A content brief with competitive analysis
