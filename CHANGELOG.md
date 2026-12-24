@@ -9,13 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Final humanization pass** (`/blog humanize`): scans completed articles for robotic wording, filler and repetitive patterns, then edits the full draft while preserving author voice, facts and citations. Integrated after full draft assembly in both `/blog write` and `/blog rewrite`, before final verification and nonce-bound review.
 - **Collaborative research writing** (`/blog research-write`): official-source-first research, traceable evidence packs, thesis and outline approval, hook development, author-voice preservation, and section-by-section feedback using the existing researcher and writer agents.
 - **Originality and storytelling** (`/blog storycraft`): defensible editorial angles, evidence-led narrative planning, active-voice preference, cliché reduction, and section-level editorial feedback without forced contrarianism or invented anecdotes.
 
 ### Changed
 
 - `/blog write` now incorporates evidence-backed angle selection, narrative beats, active-voice review, and optional section-by-section checkpoints while preserving its normal full-draft and publishing-gate workflow.
-- The `/blog` router, command reference, plugin metadata, and skill validation tests now include the two new skills.
+- The `/blog` router, command reference, plugin metadata, and skill validation tests include the new research, storycraft and final humanize skills.
 
 ## [2.4.1] - 2026-12-15
 
