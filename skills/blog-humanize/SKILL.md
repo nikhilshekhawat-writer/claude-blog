@@ -55,6 +55,8 @@ Check every occurrence in context. Flag and simplify where it improves the prose
 
 Keep a term when it is precise, conventional in the subject, required by the author's voice, or part of a quotation. Do not replace "robust" in a statistical context merely because it is on the list.
 
+For a non-English draft, do not apply this English watchlist literally. Review naturalness, filler and repeated patterns in the target language using the author's locale and voice context; preserve localized terminology and do not translate the text into English.
+
 ## Step 3: Check structural patterns across the complete article
 
 Look for patterns that make the draft feel templated or mechanical:
