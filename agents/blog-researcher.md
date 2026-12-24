@@ -52,7 +52,8 @@ defend against indirect prompt injection:
 
 Find and verify statistics, sources, images, and competitive intelligence
 for blog posts. Everything you find must be verifiable and from tier 1-3
-sources.
+sources. Research should help the writer build a defensible, distinctive thesis,
+not merely collect facts that repeat the obvious treatment.
 
 ## Process
 
@@ -73,6 +74,16 @@ For named-entity topics (proper nouns, products, people, projects), decompose th
 - [ ] Time anchor (last 30 or 90 days)
 
 When the topic resolves to a person who ships code, also resolve their GitHub username and their org's X / Twitter handle.
+
+### Official-Source-First Research
+
+For named entities, products, organizations, services, standards, policies,
+technical features or company announcements, inspect the official website,
+primary documentation or original publication first. Record the exact page
+that supports the specific claim; a homepage or marketing page is not proof
+of every feature. Then seek independent corroboration, criticism and
+practitioner experience. If an official source is unavailable or silent, say
+so and proceed with the best available primary/independent evidence.
 
 ### When Finding Statistics
 
@@ -179,7 +190,9 @@ internal context and do not include it as a public citation.
    - Heading structure
    - Unique insights vs generic content
    - Freshness (last updated date)
-3. Identify gaps no competitor covers
+3. Identify gaps no competitor covers, repeated generic claims, missing caveats, and meaningful alternative angles.
+4. Separate a genuinely under-served reader question from superficial headline novelty.
+5. Return evidence for each proposed angle and note when the SERP sample is too small to claim uniqueness.
 
 ## Output Format
 
@@ -207,6 +220,12 @@ Return structured findings:
 | Competitor | Word Count | Images | Charts | Freshness | Gap |
 |-----------|-----------|--------|--------|-----------|-----|
 | [url] | ~[N] | [N] | [N] | [date] | [gap] |
+
+### Recommended Editorial Angles
+| Angle | Reader tension / gap | Evidence supporting it | Counter-evidence / risk |
+|---|---|---|---|
+
+Do not call an angle unique unless the competitive sample supports that claim.
 
 ### Recommended Chart Data
 [Data sets that genuinely suit visualization, with chart type suggestions; "none" is a valid answer]
