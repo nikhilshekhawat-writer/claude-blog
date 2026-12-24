@@ -15,7 +15,7 @@ SKILLS = (
     "blog-discourse", "blog-style", "blog-decay", "blog-persona",
     "blog-repurpose", "blog-geo", "blog-schema", "blog-seo-check", "blog-brief",
     "blog-outline", "blog-calendar", "blog-strategy", "blog-cannibalization",
-    "blog-factcheck", "blog-research-write", "blog-storycraft",
+    "blog-factcheck", "blog-research-write", "blog-storycraft", "blog-humanize",
 )
 
 
@@ -179,6 +179,21 @@ def test_storycraft_skill_avoids_forced_novelty_and_active_voice_quotas() -> Non
     for needle in ("defensible", "counter-intuitive", "Do not chase a 100% active-voice ratio", "Never invent", "hypothetical"):
         assert needle.lower() in text.lower(), needle
 
+
+
+def test_humanize_is_a_final_full_draft_pass_and_preserves_integrity() -> None:
+    text = _flat("blog-humanize")
+    for needle in ("after the complete article", "Keep meaning, factual claims", "Never invent", "detector result", "Found", "Rewrite", "Your input needed"):
+        assert needle.lower() in text.lower(), needle
+
+
+def test_blog_write_and_rewrite_run_humanize_before_rendered_review() -> None:
+    write = _flat("blog-write")
+    rewrite = _flat("blog-rewrite")
+    assert "blog-humanize" in write
+    assert write.index("Phase 5.5: Final Humanize Pass") < write.index("Phase 6.5: Delivery Contract Enforcement")
+    assert "blog-humanize" in rewrite
+    assert rewrite.index("Phase 4.5: Final Humanize Pass") < rewrite.index("Phase 5.5: Delivery Contract Enforcement")
 
 def test_blog_write_integrates_storycraft_without_changing_default_delivery_mode() -> None:
     text = _flat("blog-write")
