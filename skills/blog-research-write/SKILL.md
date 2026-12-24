@@ -207,6 +207,17 @@ After all sections are approved:
 - End with a conclusion and call to action only when the subject and purpose
   warrant one.
 
+### 7.5. Final humanize pass
+
+After the entire article has been assembled and all sections are approved, run
+the `blog-humanize` skill on the complete article once. This is the final
+prose-only pass: check AI-sounding wording, filler, repeated patterns and
+unnatural rhythm; preserve the writer's voice, facts, numbers, names, quotes,
+citations and links. Keep accurate technical terms and all unresolved workflow
+markers intact. Do not invent examples or experience, promise detector results,
+or disguise AI assistance where it is prohibited. Save and return the complete
+revised article; do not run it on individual sections during the feedback loop.
+
 ### 8. Handoff
 
 Return:
@@ -226,4 +237,5 @@ separate workflows actually ran.
 - `blog-reviewer`: independent quality review.
 - `blog-brief` / `blog-outline`: standalone planning deliverables.
 - `blog-storycraft`: originality, narrative design and active-voice editorial pass.
+- `blog-humanize`: final whole-article prose pass after every section is complete.
 - `blog-write`: full SEO publishing pipeline and delivery gates.
