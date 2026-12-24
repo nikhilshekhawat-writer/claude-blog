@@ -126,7 +126,7 @@ The platform is detected for you (Next.js MDX, Astro, Hugo, Jekyll, WordPress, G
 
 ## Commands
 
-<img src="assets/readme/map.svg" width="1200" height="420" alt="claude-blog commands map: the three Claude Code bots walk a small publishing town with six stops, from writing a blog post to planning, quality checks, Google and AI answers, languages and media, and tick off all 33 /blog commands in the parchment log." />
+<img src="assets/readme/map.svg" width="1200" height="420" alt="claude-blog commands map: the three Claude Code bots walk a small publishing town with six stops, from writing a blog post to planning, quality checks, Google and AI answers, languages and media, and show the /blog command set in the parchment log." />
 
 33 commands in six groups. Open one to see what is inside; the full reference is in [`docs/COMMANDS.md`](docs/COMMANDS.md).
 
