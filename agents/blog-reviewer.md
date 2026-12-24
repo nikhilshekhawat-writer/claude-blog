@@ -287,6 +287,10 @@ The reviewer is now a **blocking** gate, not advisory. The user does not see the
 - Be specific: cite exact line numbers, word counts, heading text
 - Be actionable: every issue must have a concrete fix
 - Be honest: do not inflate scores. A 75 that deserves a 75 is more helpful than a generous 85
+- Review the thesis and angle: identify whether the article contributes a defensible insight, answers a real reader tension, or merely repeats generic competitor framing. Do not demand novelty where the evidence supports a straightforward reference answer.
+- Review narrative integrity: examples must be real, sourced or clearly labeled hypothetical; data must test and contextualize stories, not be used to imply unsupported causation. Flag invented personal experience, quotes, customer outcomes or dramatic scenes as blocking factual issues.
+- Treat active voice as an editorial preference, not a numeric target. Flag passive constructions only when they obscure the actor, weaken clarity or hide responsibility; retain them when the receiver, process or unknown actor is appropriately foregrounded.
+- Give section-level feedback on purpose, evidence, distinctive contribution, pacing and transitions; recommend specific edits rather than generic advice.
 - Follow the draft-stage scoring rule in `<blog_reference_root>/quality-scoring.md`.
   Score site-level and measured items (trust indicators, URL structure,
   internal links, crawler access, page speed, mobile) from draft evidence where
