@@ -1,7 +1,7 @@
 # Command Reference
 
-Complete reference for 32 skill directories (1 orchestrator + 31 sub-skills);
-30 user-facing commands. `blog-chart` is internal-only, invoked from
+Complete reference for 34 skill directories (1 orchestrator + 33 sub-skills);
+32 user-facing commands. `blog-chart` is internal-only, invoked from
 blog-write/blog-rewrite.
 Every command is invoked through the main orchestrator
 (`skills/blog/SKILL.md`), which routes to the appropriate sub-skill.
@@ -18,7 +18,7 @@ Every command is invoked through the main orchestrator
 
 | Command | Sub-Skill | Description |
 |---------|-----------|-------------|
-| `write <topic>` | blog-write | Write a new blog post from scratch (v1.9.0: iterates through the 5-gate delivery contract until score 90+ and zero P0, at most 3 failed gate runs per draft) |
+| `write <topic>` | blog-write | Write a new blog post from scratch with evidence-backed angle, narrative craft and the 5-gate delivery contract |\n| `research-write <topic>` | blog-research-write | Collaborative research-to-draft workflow with official-source-first research, citations, outline approval and section feedback |\n| `storycraft <topic-or-draft>` | blog-storycraft | Original angles, hooks, narrative structure, active-voice edits and section-level feedback |
 | `rewrite <file>` | blog-rewrite | Optimize an existing blog post (v1.9.0: same delivery contract; rewrites must score at least as high as the original) |
 | `analyze <file-or-url>` | blog-analyze | Audit blog quality with 0-100 score |
 | `brief <topic>` | blog-brief | Generate a detailed content brief |
@@ -122,6 +122,44 @@ URL scheme allowlist, control-char stripping, MAX_STRING_FIELD cap) and
 TOCTOU-resistant file reads (O_NOFOLLOW on POSIX). See
 `tests/test_security_v1_8_0.py` and the v1.8.1 hardening pass for the
 threat model.
+
+---
+
+## /blog research-write
+
+Collaborative research-to-draft writing for articles, newsletters, tutorials,
+case studies and thought leadership. Prioritizes official sources for named
+entities, builds a traceable research pack, proposes a defensible angle and
+outline, improves hooks, then drafts one section at a time with feedback when
+the writer wants checkpoints.
+
+```
+/blog research-write <topic>
+```
+
+The skill uses the existing `blog-researcher` and `blog-writer` agents; it
+does not create a parallel research stack. See
+`skills/blog-research-write/SKILL.md` for its source rules, feedback format,
+and one-pass versus collaborative modes.
+
+---
+
+## /blog storycraft
+
+An editorial craft pass for originality and narrative. It identifies generic
+framing, finds a defensible reader-relevant angle, maps the narrative, improves
+hooks and transitions, and prefers active voice when it clarifies agency.
+Passive voice remains appropriate when it serves accuracy or emphasis.
+Stories must be sourced, supplied by the author, or clearly labeled
+hypothetical; invented experiences and evidence are prohibited.
+
+```
+/blog storycraft <topic-or-draft>
+```
+
+Use it before drafting, on one section, or as a final polish. It does not
+require a contrarian take, a story arc, or a numeric active-voice target.
+See `skills/blog-storycraft/SKILL.md`.
 
 ---
 
