@@ -90,6 +90,30 @@ For a deeper surface-by-surface workflow, see
    - Platform/format (MDX, markdown, HTML - auto-detect if in a project)
 2. **If a brief exists** - Load it and skip to Phase 1.5
 
+### Phase 1.25: Editorial Angle & Narrative Design
+
+Before settling the outline, apply the editorial-angle and storycraft method
+from `/blog-storycraft`. Identify the likely generic treatment, the
+reader's real tension or decision, and one defensible angle supported by the
+research. Prefer a meaningful overlooked constraint, trade-off, misconception,
+or implication over novelty for novelty's sake. If no genuinely distinct
+angle is supported, choose a precise, useful framing rather than manufacturing
+a contrarian claim.
+
+Plan the narrative beats that the subject earns: hook, context, evidence or
+turning point, analysis, counterargument/limitation, and earned takeaway.
+Use a story arc only when it improves comprehension. Never invent a personal
+anecdote, customer, quote, case result, composite character, or first-hand
+experience. Label hypotheticals clearly. Keep facts, interpretation and
+opinion distinguishable.
+
+If the user explicitly asks to work section by section, pause after each
+section for feedback before proceeding. Otherwise, preserve the normal
+complete-draft workflow and run the same section-level editorial checks
+internally. For a fully collaborative research-to-draft session, route to
+`/blog-research-write`; this step brings its craft principles into the
+standard SEO publishing workflow.
+
 ### Phase 1.5: Template Selection
 
 Select the best-fitting template from the 12 templates in `${CLAUDE_SKILL_DIR}/../blog/templates/` using `${CLAUDE_SKILL_DIR}/../blog/references/content-templates.md` (`how-to-guide`, `listicle`, `case-study`, `comparison`, `pillar-page`, `product-review`, `thought-leadership`, `roundup`, `tutorial`, `news-analysis`, `data-research`, `faq-knowledge`).
@@ -237,7 +261,7 @@ renderer ignores keys it does not read.
 
 Before Gate 2-5 preflight, confirm:
 1. Important sections lead with clear claims supported by tier 1-3 sources; zero fabricated statistics.
-2. Clean heading hierarchy (`H1 -> H2 -> H3`); all eight metadata fields reviewed for purpose, uniqueness, factual alignment, and platform fit; accurate meta description; `og_image_alt` set; valid local assets with descriptive alt text.
+2. Clean heading hierarchy (`H1 -> H2 -> H3`); a defensible angle and purposeful narrative structure; active-voice preference applied without a quota; all eight metadata fields reviewed for purpose, uniqueness, factual alignment, and platform fit; accurate meta description; `og_image_alt` set; valid local assets with descriptive alt text.
 3. Optional summary box, information-gain markers, and FAQ (3-5 items when warranted) contain no unsupported claims; internal-link zones marked for resolution.
 4. Optional editorial voice review (advisory only, never authorship inference or score/delivery gates): check clarity, rhythm, and Subject-led sentence patterns against `VOICE.md` and `${CLAUDE_SKILL_DIR}/../blog/references/ai-slop-detection.md`; use contractions and rhetorical questions only where they fit the voice; verify any YouTube embeds follow `${CLAUDE_SKILL_DIR}/../blog/references/video-embeds.md`.
 
