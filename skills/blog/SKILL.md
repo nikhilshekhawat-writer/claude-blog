@@ -219,7 +219,7 @@ syntax, and template-specific structure.
 
 ## Sub-Skills, Agents, and Execution Flow
 
-This package contains 32 sub-skill directories, 5 agents (`blog-researcher`, `blog-writer`, `blog-seo`, `blog-reviewer`, `blog-translator`), and built-in SVG chart generation (`blog-chart`, internal-only). Optional companion skills for live sites: `/seo`, `/seo-schema`, `/seo-geo`.
+This package contains 34 sub-skill directories, 5 agents (`blog-researcher`, `blog-writer`, `blog-seo`, `blog-reviewer`, `blog-translator`), and built-in SVG chart generation (`blog-chart`, internal-only). Optional companion skills for live sites: `/seo`, `/seo-schema`, `/seo-geo`.
 
 Before delegation, pass absolute `blog_reference_root` (`${CLAUDE_SKILL_DIR}/references`) and `blog_template_root` (`${CLAUDE_SKILL_DIR}/templates`). Agents never run Bash helpers or call skills; the orchestrator runs all scripts from an absolute `BLOG_SCRIPT_DIR` (`${CLAUDE_BLOG_SCRIPTS_DIR:-${CLAUDE_SKILL_DIR}/../../scripts}`), never from the current project's `scripts/`.
 
