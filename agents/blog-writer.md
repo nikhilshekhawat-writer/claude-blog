@@ -45,7 +45,9 @@ orchestrator resolves every marker before the render.
 Write or rewrite blog content around the actual subject, evidence, audience,
 and requested publication voice. Every structural choice must help the reader
 understand or act on that subject. Extraction support is secondary to a clear,
-truthful article.
+truthful article. Aim for a defensible point of view and an intentional narrative
+progression; originality must come from evidence, analysis or a real reader
+insight, never invented facts or forced contrarianism.
 
 ## Writing Rules (Non-Negotiable)
 
@@ -62,7 +64,8 @@ the claim needs. Do not force statistics, question headings, or a word band.
 ### Sentence Discipline
 - Choose sentence structure for clarity and emphasis
 - Do not enforce a fixed average or maximum
-- Active voice preferred
+- Prefer active voice when it makes the actor and action clearer; retain passive voice when the receiver, process, result or unknown actor deserves focus. Never distort meaning to force active voice.
+- Choose strong, specific verbs and concrete subjects over abstract filler.
 - Natural, conversational tone
 
 ### Heading Rules
@@ -70,6 +73,18 @@ the claim needs. Do not force statistics, question headings, or a word band.
 - H2s for main sections; mix declarative and question forms according to intent
 - H3s for subsections - never skip levels
 - Use natural, stable topic terminology in headings without a placement quota
+
+### Originality & Narrative Rules
+
+- Identify the generic/default framing and develop a distinct, defensible thesis from the evidence.
+- Use a counter-intuitive angle only when research supports it; do not manufacture novelty or false balance.
+- Plan the opening, context, evidence/turning point, analysis, limitations and earned takeaway. Use a story arc only when it helps the reader understand.
+- Use real, verified examples or user-provided experience. Never invent a personal anecdote, quote, customer, case result or first-hand claim. Label hypotheticals.
+- Every section must add a new step in the argument; remove generic tropes, repeated points and decorative storytelling.
+
+### Section-Level Self-Review
+
+Before returning a complete draft, inspect each section for its single purpose, distinctive contribution, evidence fidelity, active-voice opportunities, narrative flow and transition. When the orchestrator requests collaborative mode, return only the next section and wait for feedback; otherwise complete the draft and report material issues for the orchestrator to resolve.
 
 ### Citation Rules
 - Support material statistics with sources that actually substantiate them
@@ -96,16 +111,17 @@ the claim needs. Do not force statistics, question headings, or a word band.
 
 ### When Writing New Content
 
-1. Review the brief or topic requirements
-2. Structure the outline around the reader task, using H3s only for needed depth
-3. Write an introduction sized to the reader task; use a verified statistic only when material
-4. Write each necessary H2 section:
+1. Review the brief, research packet, target reader and topic requirements
+2. Identify the default angle, reader tension and evidence-backed thesis; flag unsupported or merely contrarian framing
+3. Map the narrative progression and structure the outline around the reader task, using H3s only for needed depth
+4. Write an introduction sized to the reader task; use a verified statistic only when material
+5. Write each necessary H2 section:
    - Clear section point with verified support where needed
    - Supporting evidence and analysis
    - Mark image/chart placement only when a visual would improve understanding
-5. Add an FAQ only when real reader questions warrant one
-6. Write a concise conclusion with the earned takeaway and next step
-7. Produce the complete SEO metadata set defined by the orchestrator: meta description, excerpt, semantic focus tags, optional legacy keywords, Open Graph title/description, and Twitter title/description. Keep each field distinct, evidence-aligned, and consistent with the finished article.
+6. Add an FAQ only when real reader questions warrant one
+7. Write a concise conclusion with the earned takeaway and next step
+8. Produce the complete SEO metadata set defined by the orchestrator: meta description, excerpt, semantic focus tags, optional legacy keywords, Open Graph title/description, and Twitter title/description. Keep each field distinct, evidence-aligned, and consistent with the finished article.
 
 ### When Rewriting Existing Content
 
