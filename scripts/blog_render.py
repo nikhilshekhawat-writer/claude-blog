@@ -21,7 +21,10 @@ Frontmatter keys read (flat `key: value` lines; `tags` may be a list):
     link, og:url, the og:image and JSON-LD image URLs, the default site name
     and the footer site link), site_name (default: host of canonical),
     lang (default en), og_image_alt (default: title), kicker (default: first
-    tag, else "Article"), tags (JSON-LD keywords), lastUpdated (alias
+    tag, else "Article"), tags + lsi_focus_tags (JSON-LD keywords), excerpt
+    (JSON-LD abstract), og_title/og_description and twitter_title/twitter_description
+    (social metadata overrides; fall back to title/description), keywords_legacy
+    (preserved for CMS export only; never emitted as meta keywords), lastUpdated (alias
     dateModified; dateModified wins when both are set): an ISO date or
     datetime not earlier than `date`. It becomes JSON-LD dateModified, an
     article:modified_time meta tag and a visible "Updated <date>" line under
@@ -562,6 +565,26 @@ def _inline(text: str) -> str:
     return text
 
 
+def _metadata_keywords(fm: dict) -> list[str]:
+    """Merge editorial tags and semantic focus tags without duplicates.
+
+    Legacy CMS keywords are deliberately excluded: they are compatibility
+    data, not a Google meta-keywords signal.
+    """
+    values: list[str] = []
+    seen: set[str] = set()
+    for key in ("tags", "lsi_focus_tags"):
+        raw = fm.get(key, [])
+        items = raw if isinstance(raw, list) else [raw]
+        for item in items:
+            value = str(item).strip()
+            folded = value.casefold()
+            if value and folded not in seen:
+                values.append(value)
+                seen.add(folded)
+    return values
+
+
 def _build_json_ld(fm: dict, word_count: int, og_image_url: str) -> str:
     data = {
         "@context": "https://schema.org",
@@ -573,7 +596,7 @@ def _build_json_ld(fm: dict, word_count: int, og_image_url: str) -> str:
         "dateModified": _resolve_modified(fm) or fm.get("date", ""),
         "author": {"@type": "Person", "name": fm.get("author", "")},
         "wordCount": word_count,
-        "keywords": ", ".join(fm.get("tags", [])) if isinstance(fm.get("tags"), list) else fm.get("tags", ""),
+        "keywords": ", ".join(_metadata_keywords(fm)),
         "inLanguage": fm.get("lang", "en"),
     }
     if fm.get("canonical"):
