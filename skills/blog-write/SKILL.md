@@ -201,6 +201,23 @@ documented fallback rules.
 - **Formatting & headings:** pace paragraphs to the audience (target Flesch 60-70 when general-audience English), use one H1 plus clean `H2 -> H3` hierarchy (no skipped levels, no keyword quotas).
 - **Media, video & FAQ:** embed local images/SVG charts per `${CLAUDE_SKILL_DIR}/../blog-write/references/delivery.md`; embed qualifying YouTube videos with srcdoc lazy loading, `aria-label`, and `noscript` fallback (`video-embeds.md`). Add FAQ items only when real user questions warrant them; `FAQPage` is optional entity markup only (Google retired FAQ rich results for all sites on 2026-05-07; internal schema heuristic rewards `Article`/`BlogPosting` + `Person` + `Organization`/`BreadcrumbList`). Add internal links with descriptive anchors only where an existing page helps the reader.
 
+### Phase 5.5: Final Humanize Pass
+
+After the complete article is assembled in `D/S.md` and all intended sections
+are present, run `/blog humanize` (the `blog-humanize` skill) on the full
+draft. This is the final prose pass: scan the whole article for robotic
+wording, filler, repeated structures and unnatural rhythm, then rewrite only
+where it improves clarity, specificity and the author's voice. Preserve facts,
+numbers, names, quotations, citations, links, frontmatter and technical terms.
+Never invent examples or personal experience, promise detector outcomes, or
+make detector-evasion edits. If AI assistance is prohibited for the work, do
+not disguise it.
+
+Save the complete revised text to `D/S.md` before Phase 6. If no change is
+needed, keep the draft unchanged and record that. The renderer, nonce-bound
+reviewer and delivery gates must run on this final humanized version. Any later
+edit still requires the canonical re-render, new nonce and fresh review.
+
 ### Phase 6: Quality Check
 
 Before Gate 2-5 preflight, confirm:
