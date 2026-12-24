@@ -1,7 +1,7 @@
 # Command Reference
 
-Complete reference for 34 skill directories (1 orchestrator + 33 sub-skills);
-32 user-facing commands. `blog-chart` is internal-only, invoked from
+Complete reference for 35 skill directories (1 orchestrator + 34 sub-skills);
+33 user-facing commands. `blog-chart` is internal-only, invoked from
 blog-write/blog-rewrite.
 Every command is invoked through the main orchestrator
 (`skills/blog/SKILL.md`), which routes to the appropriate sub-skill.
@@ -18,7 +18,10 @@ Every command is invoked through the main orchestrator
 
 | Command | Sub-Skill | Description |
 |---------|-----------|-------------|
-| `write <topic>` | blog-write | Write a new blog post from scratch with evidence-backed angle, narrative craft and the 5-gate delivery contract |\n| `research-write <topic>` | blog-research-write | Collaborative research-to-draft workflow with official-source-first research, citations, outline approval and section feedback |\n| `storycraft <topic-or-draft>` | blog-storycraft | Original angles, hooks, narrative structure, active-voice edits and section-level feedback |
+| `write <topic>` | blog-write | Write a new blog post from scratch with evidence-backed angle, narrative craft and the 5-gate delivery contract |
+| `research-write <topic>` | blog-research-write | Collaborative research-to-draft workflow with official-source-first research, citations, outline approval and section feedback |
+| `storycraft <topic-or-draft>` | blog-storycraft | Original angles, hooks, narrative structure, active-voice edits and section-level feedback |
+| `humanize <completed-draft>` | blog-humanize | Final whole-article pass for AI-sounding wording, repetitive patterns and natural author-voice prose |
 | `rewrite <file>` | blog-rewrite | Optimize an existing blog post (v1.9.0: same delivery contract; rewrites must score at least as high as the original) |
 | `analyze <file-or-url>` | blog-analyze | Audit blog quality with 0-100 score |
 | `brief <topic>` | blog-brief | Generate a detailed content brief |
@@ -160,6 +163,25 @@ hypothetical; invented experiences and evidence are prohibited.
 Use it before drafting, on one section, or as a final polish. It does not
 require a contrarian take, a story arc, or a numeric active-voice target.
 See `skills/blog-storycraft/SKILL.md`.
+
+---
+
+## /blog humanize
+
+A final editorial pass for a **complete article or finished draft**. It scans the
+whole piece for robotic wording, filler, repeated structures and unnatural
+rhythm, then rewrites the complete text in clear, specific prose while
+preserving the author's voice, meaning, facts, numbers, quotes and citations.
+
+```
+/blog humanize <completed-draft>
+```
+
+In `/blog write` and `/blog rewrite`, this pass runs after the complete draft
+has been assembled and before verification, rendering, the nonce-bound
+independent review and delivery gates. It is not a drafting or outline tool,
+does not promise AI-detector results, and must not disguise AI assistance where
+it is prohibited. See `skills/blog-humanize/SKILL.md`.
 
 ---
 
