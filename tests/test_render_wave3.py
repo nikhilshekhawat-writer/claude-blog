@@ -297,3 +297,61 @@ def test_byte_order_mark_does_not_hide_the_frontmatter(tmp_path):
     )
     assert result.returncode == 0, result.stderr
     assert (tmp_path / "bom-post.html").exists()
+
+
+# --- differentiated SEO metadata ---------------------------------------------------
+
+
+def test_custom_social_metadata_and_semantic_tags_render_independently(tmp_path):
+    metadata = (
+        'excerpt: "A practical summary for readers and archive cards."\\n'
+        'lsi_focus_tags:\\n'
+        '  - technical SEO\\n'
+        '  - Search snippets\\n'
+        '  - technical SEO\\n'
+        'keywords_legacy: "old cms keyword, compatibility term"\\n'
+        'og_title: "A Social-First Open Graph Headline"\\n'
+        'og_description: "A distinct preview for sharing this useful article."\\n'
+        'twitter_title: "A Short X Card Headline"\\n'
+        'twitter_description: "A concise card description with a clear reader benefit."\\n'
+    )
+    _, result = _render(
+        tmp_path, "Article body supports the metadata claims.\\n",
+        frontmatter=FRONTMATTER.replace("slug: wave-three\\n", "slug: wave-three\\n" + metadata),
+    )
+    assert result.returncode == 0, result.stderr
+    page = (tmp_path / "wave-three.html").read_text(encoding="utf-8")
+    assert '<meta property="og:title" content="A Social-First Open Graph Headline">' in page
+    assert '<meta property="og:description" content="A distinct preview for sharing this useful article.">' in page
+    assert '<meta name="twitter:title" content="A Short X Card Headline">' in page
+    assert '<meta name="twitter:description" content="A concise card description with a clear reader benefit.">' in page
+    data = _jsonld(page)
+    assert data["abstract"] == "A practical summary for readers and archive cards."
+    assert data["keywords"] == "technical SEO, Search snippets"
+    assert "keywords_legacy" not in data
+    assert 'name="keywords"' not in page
+
+
+def test_social_metadata_falls_back_to_title_and_description(tmp_path):
+    _, result = _render(tmp_path, "Body paragraph.\\n")
+    assert result.returncode == 0, result.stderr
+    page = (tmp_path / "wave-three.html").read_text(encoding="utf-8")
+    assert '<meta property="og:title" content="Wave Three Post">' in page
+    assert '<meta property="og:description" content="A short description of the post.">' in page
+    assert '<meta name="twitter:title" content="Wave Three Post">' in page
+    assert '<meta name="twitter:description" content="A short description of the post.">' in page
+
+
+def test_twitter_metadata_falls_back_to_open_graph_override(tmp_path):
+    metadata = (
+        'og_title: "Open Graph Custom Title"\\n'
+        'og_description: "Open Graph Custom Description"\\n'
+    )
+    _, result = _render(
+        tmp_path, "Body paragraph.\\n",
+        frontmatter=FRONTMATTER.replace("slug: wave-three\\n", "slug: wave-three\\n" + metadata),
+    )
+    assert result.returncode == 0, result.stderr
+    page = (tmp_path / "wave-three.html").read_text(encoding="utf-8")
+    assert '<meta name="twitter:title" content="Open Graph Custom Title">' in page
+    assert '<meta name="twitter:description" content="Open Graph Custom Description">' in page
