@@ -591,6 +591,7 @@ def _build_json_ld(fm: dict, word_count: int, og_image_url: str) -> str:
         "@type": "BlogPosting",
         "headline": fm.get("title", ""),
         "description": fm.get("description", ""),
+        "abstract": fm.get("excerpt", ""),
         "image": og_image_url,
         "datePublished": fm.get("date", ""),
         "dateModified": _resolve_modified(fm) or fm.get("date", ""),
