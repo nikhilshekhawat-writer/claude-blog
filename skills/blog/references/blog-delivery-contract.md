@@ -110,7 +110,14 @@ produce. The markdown file stem is the artifact stem (`S.html`, `S.pdf`) unless
 | Key | Required | Consumed by |
 |---|---|---|
 | `title` | Yes | `<title>`, the H1, `og:title`, JSON-LD `headline` |
-| `description` | Yes | meta description, `og:description`, JSON-LD `description` |
+| `description` | Yes | Search meta description, visible dek, JSON-LD `description`; social fields fall back to it only when their overrides are absent |
+| `excerpt` | Recommended | Editorial summary for CMS cards/feeds; JSON-LD `abstract`; never substitutes for the meta description |
+| `lsi_focus_tags` | Recommended list | Semantic entities/subtopics merged with `tags` in JSON-LD `keywords`; not a Google LSI feature or keyword quota |
+| `keywords_legacy` | Optional compatibility-only string | Preserved in Markdown frontmatter for legacy CMS mapping; deliberately not emitted as `meta keywords` and not a Google ranking signal |
+| `og_title` | Optional | `og:title`; falls back to `title` |
+| `og_description` | Optional | `og:description`; falls back to `description` |
+| `twitter_title` | Optional | `twitter:title`; falls back to `og_title`, then `title` |
+| `twitter_description` | Optional | `twitter:description`; falls back to `og_description`, then `description` |
 | `date` | Yes (`YYYY-MM-DD`) | JSON-LD `datePublished` (and `dateModified` when no `lastUpdated`), the byline |
 | `lastUpdated` (alias `dateModified`, which wins if both are set) | Optional (ISO date or datetime, not earlier than `date`) | The renderer maps it to JSON-LD `dateModified`, `article:modified_time` and a visible "Updated" line under the byline; invalid or earlier than `date` is refused |
 | `author` | Yes | byline, JSON-LD `author` (Gate 5 needs it) |
