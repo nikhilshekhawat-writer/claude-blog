@@ -195,6 +195,20 @@ def test_blog_write_and_rewrite_run_humanize_before_rendered_review() -> None:
     assert "blog-humanize" in rewrite
     assert rewrite.index("Phase 4.5: Final Humanize Pass") < rewrite.index("Phase 5.5: Delivery Contract Enforcement")
 
+def test_research_write_humanizes_only_after_all_sections_are_complete() -> None:
+    text = _flat("blog-research-write")
+    assert "blog-humanize" in text
+    assert text.index("### 7.5. Final humanize pass") < text.index("### 8. Handoff")
+    assert "do not run it on individual sections" in text
+
+
+def test_multilingual_humanizes_final_locale_after_localization_before_delivery() -> None:
+    text = _flat("blog-multilingual")
+    assert "blog-humanize" in text
+    assert text.index("### Phase 4.5: Final Humanize Pass") < text.index("### Phase 6: Final Locale Delivery Contract")
+    assert "review each locale in its own language" in text.lower()
+
+
 def test_blog_write_integrates_storycraft_without_changing_default_delivery_mode() -> None:
     text = _flat("blog-write")
     assert "blog-storycraft" in text
