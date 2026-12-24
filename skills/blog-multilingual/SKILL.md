@@ -311,13 +311,11 @@ content as an entity signal, not a Google rich result target.
 
 ### Phase 6: Final Locale Delivery Contract (exactly one run per locale)
 
-This is the ONLY delivery-contract run for each target locale. `blog-translate`
-and `blog-localize` ran in orchestrated mode and skipped theirs (each carries
-the sentence "When invoked by blog-multilingual (orchestrated mode), skip the delivery contract; blog-multilingual runs it once per locale on the final text." and the line "Orchestrated mode is signaled by the literal line `Mode: orchestrated` at the top of the invocation."), so the full
-five-gate sequence runs once, on the final localized text (or on the
-translation when `--no-localize` is set). The source locale keeps the
-successful `/blog write` review. Do not start this phase until the last
-translation or localization change for the locale is saved.
+This is the ONLY delivery-contract run for each target locale.
+`blog-translate` and `blog-localize` skip theirs in orchestrated mode; run the
+five-gate sequence here once on each final localized text (or translation when
+`--no-localize`). The source locale keeps the successful `/blog write` review.
+Start only after all translation and localization changes are saved.
 
 For each target locale, run the canonical sequence in
 `${CLAUDE_SKILL_DIR}/../blog/references/blog-delivery-contract.md`
