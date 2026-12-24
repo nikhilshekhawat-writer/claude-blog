@@ -162,6 +162,25 @@ references, and adjusts formality. See
 
 Progress: `Phase 4: Cultural adaptation complete for [N] languages`.
 
+### Phase 4.5: Final Humanize Pass
+
+After translation and any cultural adaptation are complete, run the
+`blog-humanize` skill once on the **complete final text for each target
+locale**. Do this after the last localization change and before international
+SEO generation and the locale delivery contract. The source-language article
+already received this pass through `blog-write`; do not repeat it unless the
+source article itself changed.
+
+Review each locale in its own language. The English watchlist is not a
+substitution list for translated text. Preserve localized terminology,
+meaning, names, numbers, quotes, citations, links, frontmatter and the
+adaptations made by `blog-localize`. Never invent local examples, sources or
+personal experience, and never promise detector outcomes or disguise AI
+assistance where it is prohibited. Save the complete locale text before
+proceeding; the final reviewer and gates must inspect this version.
+
+Progress: `Phase 4.5: Final humanize pass complete for [N] target locales`.
+
 ### Phase 5: International SEO Generation
 
 Generate three artifacts plus localized schema. If the `seo-hreflang` skill
