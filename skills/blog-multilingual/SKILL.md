@@ -164,8 +164,8 @@ Progress: `Phase 4: Cultural adaptation complete for [N] languages`.
 
 ### Phase 4.5: Final Humanize Pass
 
-Before Phases 5 and 6, run `blog-humanize` on each complete target locale
-according to `${CLAUDE_SKILL_DIR}/../blog-multilingual/references/humanize-final-locale.md`.
+Run `blog-humanize` on each complete target locale before Phases 5-6; follow
+`${CLAUDE_SKILL_DIR}/references/humanize-final-locale.md`.
 
 ### Phase 5: International SEO Generation
 
