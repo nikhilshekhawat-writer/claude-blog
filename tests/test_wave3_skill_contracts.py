@@ -183,7 +183,7 @@ def test_storycraft_skill_avoids_forced_novelty_and_active_voice_quotas() -> Non
 
 def test_humanize_is_a_final_full_draft_pass_and_preserves_integrity() -> None:
     text = _flat("blog-humanize")
-    for needle in ("after the complete article", "Keep meaning, factual claims", "Never invent", "detector result", "Found", "Rewrite", "Your input needed"):
+    for needle in ("after the complete article", "Keep meaning, factual claims", "Preserve unresolved workflow markers", "[INTERNAL-LINK: ...]", "Never invent", "detector result", "Found", "Rewrite", "Your input needed"):
         assert needle.lower() in text.lower(), needle
 
 
