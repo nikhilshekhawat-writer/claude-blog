@@ -45,7 +45,7 @@ What you get:
 - **SEO for Google and AI answers.** Answer-first structure, Schema.org markup and Google's latest guidance, so one post works for rankings and for citations in Google AI Overviews, ChatGPT, Perplexity and Gemini.
 - **Any language.** `/blog multilingual` writes the post, translates and localizes it, and adds the hreflang tags.
 
-Claude Blog is built from 32 skills and 5 specialist agents, with 30 `/blog` commands for everything around the post: strategy, topic clusters, audits, refreshes, images and audio.
+Claude Blog is built from 34 skills and 5 specialist agents, with 32 `/blog` commands for everything around the post: strategy, topic clusters, audits, refreshes, images and audio.
 
 ## See it in action
 
@@ -61,7 +61,7 @@ Write a post from one line, through research, review and all five gates:
 
 ## Install
 
-<img src="assets/readme/install.svg" width="1200" height="420" alt="Install claude-blog in Claude Code with two commands: add the marketplace and install the plugin. The newsstand opens, a claude-blog issue drops into the press, the inventory fills with 32 skills, 5 agents take the shelf, and /blog write starts level 1: research for your first blog post." />
+<img src="assets/readme/install.svg" width="1200" height="420" alt="Install claude-blog in Claude Code with two commands: add the marketplace and install the plugin. The newsstand opens, a claude-blog issue drops into the press, the inventory fills with 34 skills, 5 agents take the shelf, and /blog write starts level 1: research for your first blog post." />
 
 You need [Claude Code](https://claude.com/product/claude-code) and Python 3.11.5 or newer. Run these two commands inside Claude Code, then restart it:
 
