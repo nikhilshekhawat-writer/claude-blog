@@ -304,20 +304,20 @@ def test_byte_order_mark_does_not_hide_the_frontmatter(tmp_path):
 
 def test_custom_social_metadata_and_semantic_tags_render_independently(tmp_path):
     metadata = (
-        'excerpt: "A practical summary for readers and archive cards."\\n'
-        'lsi_focus_tags:\\n'
-        '  - technical SEO\\n'
-        '  - Search snippets\\n'
-        '  - technical SEO\\n'
-        'keywords_legacy: "old cms keyword, compatibility term"\\n'
-        'og_title: "A Social-First Open Graph Headline"\\n'
-        'og_description: "A distinct preview for sharing this useful article."\\n'
-        'twitter_title: "A Short X Card Headline"\\n'
-        'twitter_description: "A concise card description with a clear reader benefit."\\n'
+        'excerpt: "A practical summary for readers and archive cards."\n'
+        'lsi_focus_tags:\n'
+        '  - technical SEO\n'
+        '  - Search snippets\n'
+        '  - technical SEO\n'
+        'keywords_legacy: "old cms keyword, compatibility term"\n'
+        'og_title: "A Social-First Open Graph Headline"\n'
+        'og_description: "A distinct preview for sharing this useful article."\n'
+        'twitter_title: "A Short X Card Headline"\n'
+        'twitter_description: "A concise card description with a clear reader benefit."\n'
     )
     _, result = _render(
-        tmp_path, "Article body supports the metadata claims.\\n",
-        frontmatter=FRONTMATTER.replace("slug: wave-three\\n", "slug: wave-three\\n" + metadata),
+        tmp_path, "Article body supports the metadata claims.\n",
+        frontmatter=FRONTMATTER.replace("slug: wave-three\n", "slug: wave-three\n" + metadata),
     )
     assert result.returncode == 0, result.stderr
     page = (tmp_path / "wave-three.html").read_text(encoding="utf-8")
@@ -333,7 +333,7 @@ def test_custom_social_metadata_and_semantic_tags_render_independently(tmp_path)
 
 
 def test_social_metadata_falls_back_to_title_and_description(tmp_path):
-    _, result = _render(tmp_path, "Body paragraph.\\n")
+    _, result = _render(tmp_path, "Body paragraph.\n")
     assert result.returncode == 0, result.stderr
     page = (tmp_path / "wave-three.html").read_text(encoding="utf-8")
     assert '<meta property="og:title" content="Wave Three Post">' in page
@@ -344,12 +344,12 @@ def test_social_metadata_falls_back_to_title_and_description(tmp_path):
 
 def test_twitter_metadata_falls_back_to_open_graph_override(tmp_path):
     metadata = (
-        'og_title: "Open Graph Custom Title"\\n'
-        'og_description: "Open Graph Custom Description"\\n'
+        'og_title: "Open Graph Custom Title"\n'
+        'og_description: "Open Graph Custom Description"\n'
     )
     _, result = _render(
-        tmp_path, "Body paragraph.\\n",
-        frontmatter=FRONTMATTER.replace("slug: wave-three\\n", "slug: wave-three\\n" + metadata),
+        tmp_path, "Body paragraph.\n",
+        frontmatter=FRONTMATTER.replace("slug: wave-three\n", "slug: wave-three\n" + metadata),
     )
     assert result.returncode == 0, result.stderr
     page = (tmp_path / "wave-three.html").read_text(encoding="utf-8")
