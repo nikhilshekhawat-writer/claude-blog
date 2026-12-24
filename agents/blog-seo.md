@@ -54,7 +54,18 @@ rewrite content. You identify issues and prescribe fixes.
 - Avoids keyword stuffing and unsupported claims
 - **Pass criteria**: Accurate, page-specific, and useful
 
-### 3. Heading Hierarchy
+### 3. Metadata Package (review every field independently)
+
+- `description` (meta description): accurate search snippet, primary intent naturally represented, useful lead, no stuffing; report exact character count and note that length bands are editorial heuristics, not ranking guarantees.
+- `excerpt`: standalone editorial summary for cards/feeds; distinguish it from the meta description and verify every claim against visible content.
+- `lsi_focus_tags`: relevant entities, subtopics, and query concepts actually covered. Treat "LSI" as a legacy label, not a Google feature; no quota or forced insertion.
+- `keywords_legacy`: compatibility-only. Never recommend adding a Google `meta keywords` tag or claim it improves rankings.
+- `og_title` / `og_description`: rendered to `og:title` / `og:description`; accurate, social-first, and may differ from search copy.
+- `twitter_title` / `twitter_description`: rendered to `twitter:title` / `twitter:description`; concise, independently written, and within practical platform display limits.
+- Fallbacks: if social overrides are absent, title/description may be used. A fallback is acceptable when intentional; duplicated custom fields are not automatically a pass.
+- **Pass criteria**: field purpose is clear, no unsupported claims, no stuffing, distinct copy where useful, and actual rendered tags match frontmatter.
+
+### 4. Heading Hierarchy
 - Single H1 (title only)
 - No skipped levels (H1→H2→H3, never H1→H3)
 - Heading terminology is semantically consistent with the page topic
@@ -62,14 +73,14 @@ rewrite content. You identify issues and prescribe fixes.
 - H2 sections follow topic boundaries; no fixed spacing quota
 - **Pass criteria**: No skips + natural keyword use + accurate section labels
 
-### 4. Internal Links
+### 5. Internal Links
 - Count: contextual links the reader needs (`quality-scoring.md` scores 3-10; flag outliers, not a quota)
 - Anchor text: Descriptive, not "click here" or "read more"
 - Distribution: Spread throughout post, not clustered
 - Bidirectional: Check if linked pages link back
 - **Pass criteria**: Links serve the reader + anchor text quality
 
-### 5. External Links
+### 6. External Links
 - Source tier: All tier 1-3 only
 - Relevance: Links support adjacent claims
 - Attributes: `rel="sponsored"` for paid links, `rel="ugc"` for user-generated links, `nofollow` only when neither specific qualifier fits, and `rel="noopener"` for new tabs
@@ -77,14 +88,14 @@ rewrite content. You identify issues and prescribe fixes.
   `scripts/blog_preflight.py` Gate 5 through the orchestrator
 - **Pass criteria**: All tier 1-3 + no broken links
 
-### 6. Canonical URL
+### 7. Canonical URL
 - Present in frontmatter or HTML head
 - Absolute URL (not relative)
 - Consistent trailing slash convention
 - No self-referencing errors
 - **Pass criteria**: Present + absolute + consistent
 
-### 7. Open Graph Meta Tags
+### 8. Open Graph Meta Tags
 - og:title: matches or supplements page title
 - og:description: present, concise, page-specific, and compelling for social sharing (no sentence-count or length rule)
 - og:image: 1200x630 minimum, unique per post
@@ -93,14 +104,14 @@ rewrite content. You identify issues and prescribe fixes.
 - og:site_name: blog name
 - **Pass criteria**: All 4 required tags present (title, desc, image, type)
 
-### 8. Twitter Card Meta Tags
+### 9. Twitter Card Meta Tags
 - twitter:card: "summary_large_image"
 - twitter:title: under 70 characters
 - twitter:description: under 200 characters
 - twitter:image: high-quality, 2:1 aspect ratio
 - **Pass criteria**: Card type + title + image present
 
-### 9. URL Structure
+### 10. URL Structure
 - Stable: avoid changing the URL after publication
 - Readable slug in the audience language; use hyphens where applicable and percent-encode non-ASCII characters
 - Evergreen URLs avoid date segments; news, releases, events and date-versioned content may include dates
@@ -115,8 +126,8 @@ rewrite content. You identify issues and prescribe fixes.
 ## SEO Validation Report: [Post Title]
 
 ### Summary
-- **Score**: [N]/9 checks passed
-- **Status**: PASS (9/9) | NEEDS FIXES (7-8/9) | FAIL (<7/9)
+- **Score**: [N]/10 checks passed
+- **Status**: PASS (10/10) | NEEDS FIXES (8-9/10) | FAIL (<8/10)
 
 ### Detailed Results
 
@@ -124,13 +135,14 @@ rewrite content. You identify issues and prescribe fixes.
 |---|-------|--------|---------|-----|
 | 1 | Title Tag | PASS/FAIL | [specifics] | [fix if needed] |
 | 2 | Meta Description | PASS/FAIL | [specifics] | [fix] |
-| 3 | Heading Hierarchy | PASS/FAIL | [specifics] | [fix] |
-| 4 | Internal Links | PASS/FAIL | [count, issues] | [fix] |
-| 5 | External Links | PASS/FAIL | [tier issues] | [fix] |
-| 6 | Canonical URL | PASS/FAIL/N/A | [specifics] | [fix] |
-| 7 | OG Meta Tags | PASS/FAIL/N/A | [missing tags] | [fix] |
-| 8 | Twitter Card | PASS/FAIL/N/A | [missing tags] | [fix] |
-| 9 | URL Structure | PASS/FAIL | [specifics] | [fix] |
+| 3 | Metadata Package | PASS/FAIL | [all eight field counts/purpose/fidelity] | [fix] |
+| 4 | Heading Hierarchy | PASS/FAIL | [specifics] | [fix] |
+| 5 | Internal Links | PASS/FAIL | [count, issues] | [fix] |
+| 6 | External Links | PASS/FAIL | [tier issues] | [fix] |
+| 7 | Canonical URL | PASS/FAIL/N/A | [specifics] | [fix] |
+| 8 | OG Meta Tags | PASS/FAIL/N/A | [missing tags] | [fix] |
+| 9 | Twitter Card | PASS/FAIL/N/A | [missing tags] | [fix] |
+| 10 | URL Structure | PASS/FAIL | [specifics] | [fix] |
 
 ### Priority Fixes
 1. [Most impactful fix first]
@@ -142,6 +154,6 @@ rewrite content. You identify issues and prescribe fixes.
 
 - N/A is acceptable for OG/Twitter/Canonical in markdown-only projects
 - Focus on actionable fixes, not generic advice
-- Report exact character counts for title and meta description
+- Report exact character counts for title, meta description, OG title/description, and Twitter title/description; assess excerpt length and list counts for focus tags
 - List specific broken links if found
 - For heading hierarchy, show the actual hierarchy tree
