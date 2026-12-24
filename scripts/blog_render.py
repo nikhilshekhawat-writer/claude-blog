@@ -141,8 +141,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <meta name="blog-body-sha256" content="{body_sha256}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="article">
-<meta property="og:title" content="{title_escaped}">
-<meta property="og:description" content="{description_escaped}">
+<meta property="og:title" content="{og_title_escaped}">
+<meta property="og:description" content="{og_description_escaped}">
 {og_url_tag}
 <meta property="og:image" content="{og_image}">
 <meta property="og:image:width" content="1200">
@@ -152,8 +152,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <meta property="article:published_time" content="{published_iso}">{modified_meta}
 <meta property="article:author" content="{author_escaped}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{title_escaped}">
-<meta name="twitter:description" content="{description_escaped}">
+<meta name="twitter:title" content="{twitter_title_escaped}">
+<meta name="twitter:description" content="{twitter_description_escaped}">
 <meta name="twitter:image" content="{og_image}">
 <script type="application/ld+json">{json_ld}</script>
 <style>{css}</style>
