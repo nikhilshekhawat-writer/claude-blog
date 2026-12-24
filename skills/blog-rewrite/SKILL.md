@@ -195,6 +195,21 @@ context each claim needs. Do not force statistics or word bands.
 - **Summary box:** add/update a concise `> **Key Takeaways**` box (or persona's `summary_label`) after the intro with verified claims only; convert useful TL;DR boxes cleanly.
 - **Information gain markers:** tag genuinely original data, first-hand experience, or novel analysis using HTML comments only (`<!-- [ORIGINAL DATA] -->`, `<!-- [PERSONAL EXPERIENCE] -->`, `<!-- [UNIQUE INSIGHT] -->`, matching `agents/blog-writer.md`) so markers never render visibly. Never add a marker without underlying original material.
 
+### Phase 4.5: Final Humanize Pass
+
+Once the entire rewritten article is assembled in `D/S.md`, run the
+`blog-humanize` skill on the complete draft before verification and rendering.
+This final pass checks AI-sounding wording, filler, repeated structures and
+unnatural rhythm. Preserve the author's voice, all factual meaning, numbers,
+names, quotes, citations, links, frontmatter and technical terms. Do not invent
+examples or first-hand experience, promise detector outcomes, or disguise AI
+assistance where it is prohibited.
+
+Save the complete revised text to `D/S.md`. If no edits are warranted, leave
+the draft unchanged. The later reviewer and delivery gates must inspect this
+final version; any subsequent edit requires the canonical re-render, new nonce
+and fresh review.
+
 ### Phase 5: Verification
 
 Before preflight, verify:
