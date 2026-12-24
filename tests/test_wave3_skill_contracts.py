@@ -206,7 +206,9 @@ def test_multilingual_humanizes_final_locale_after_localization_before_delivery(
     text = _flat("blog-multilingual")
     assert "blog-humanize" in text
     assert text.index("### Phase 4.5: Final Humanize Pass") < text.index("### Phase 6: Final Locale Delivery Contract")
-    assert "review each locale in its own language" in text.lower()
+    locale = (ROOT / "skills/blog-multilingual/references/humanize-final-locale.md").read_text(encoding="utf-8")
+    assert "review naturalness" in locale.lower()
+    assert "own language" in locale.lower()
 
 
 def test_blog_write_integrates_storycraft_without_changing_default_delivery_mode() -> None:
