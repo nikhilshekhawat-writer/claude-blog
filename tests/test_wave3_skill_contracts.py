@@ -170,7 +170,7 @@ def test_calendar_has_no_unverified_report_release_dates() -> None:
 
 def test_research_write_skill_requires_source_traceability_and_collaboration() -> None:
     text = _flat("blog-research-write")
-    for needle in ("official website", "Research synthesis", "section-by-section", "pause for feedback", "Never invent", "untrusted data"):
+    for needle in ("official website", "Research synthesis", "section-by-section", "pause for the writer's feedback", "Never invent", "untrusted data"):
         assert needle.lower() in text.lower(), needle
 
 
