@@ -15,7 +15,7 @@ SKILLS = (
     "blog-discourse", "blog-style", "blog-decay", "blog-persona",
     "blog-repurpose", "blog-geo", "blog-schema", "blog-seo-check", "blog-brief",
     "blog-outline", "blog-calendar", "blog-strategy", "blog-cannibalization",
-    "blog-factcheck",
+    "blog-factcheck", "blog-research-write", "blog-storycraft",
 )
 
 
@@ -166,3 +166,22 @@ def test_calendar_has_no_unverified_report_release_dates() -> None:
     text = _flat("blog-calendar")
     assert "Gartner Hype Cycle (August)" not in text
     assert "Ahrefs Annual State of SEO (typically Q1)" not in text
+
+
+def test_research_write_skill_requires_source_traceability_and_collaboration() -> None:
+    text = _flat("blog-research-write")
+    for needle in ("official website", "Research synthesis", "section-by-section", "pause for feedback", "Never invent", "untrusted data"):
+        assert needle.lower() in text.lower(), needle
+
+
+def test_storycraft_skill_avoids_forced_novelty_and_active_voice_quotas() -> None:
+    text = _flat("blog-storycraft")
+    for needle in ("defensible", "counter-intuitive", "Do not chase a 100% active-voice ratio", "Never invent", "hypothetical"):
+        assert needle.lower() in text.lower(), needle
+
+
+def test_blog_write_integrates_storycraft_without_changing_default_delivery_mode() -> None:
+    text = _flat("blog-write")
+    assert "blog-storycraft" in text
+    assert "section by section" in text
+    assert "complete-draft workflow" in text
