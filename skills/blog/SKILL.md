@@ -1,9 +1,9 @@
 ---
 name: blog
 description: >
-  Full-lifecycle blog engine with 33 sub-skills, 12 templates, 100-point scoring,
+  Full-lifecycle blog engine with 34 sub-skills, 12 templates, 100-point scoring,
   and 5 agents. Routes requests to the right sub-skill: writing, rewriting,
-  analysis, outlines, collaborative research writing, storycraft, audits, schema, charts, images, repurposing, AI citation
+  analysis, outlines, collaborative research writing, storycraft, final humanization, audits, schema, charts, images, repurposing, AI citation
   SEO, FLOW prompts, topic clusters, and multilingual publishing. Optimized for
   Google rankings, E-E-A-T, and AI citations. Supports any platform. Use when
   the user asks to create, revise, analyze, plan, translate, localize, audit, or
@@ -16,7 +16,7 @@ metadata:
   author: AgriciDaniel
   version: "2.4.1"
 user-invocable: true
-argument-hint: "[write|research-write|storycraft|rewrite|analyze|brief|calendar|cannibalization|strategy|outline|seo-check|schema|repurpose|geo|image|audit|factcheck|persona|brand|discourse|taxonomy|notebooklm|audio|google|update|cluster|multilingual|translate|localize|locale-audit|flow|style|decay] [topic-or-file]"
+argument-hint: "[write|research-write|storycraft|humanize|rewrite|analyze|brief|calendar|cannibalization|strategy|outline|seo-check|schema|repurpose|geo|image|audit|factcheck|persona|brand|discourse|taxonomy|notebooklm|audio|google|update|cluster|multilingual|translate|localize|locale-audit|flow|style|decay] [topic-or-file]"
 ---
 
 # Blog: Content Engine for Rankings & AI Citations
@@ -48,7 +48,7 @@ citation outcomes.
 
 | Command | What it does |
 |---------|-------------|
-| `/blog write <topic>` | Write a new blog post from scratch, with a defensible angle and narrative quality pass |\n| `/blog research-write <topic>` | Collaborative research, source-backed outlining, hooks, section drafting and feedback |\n| `/blog storycraft <topic-or-draft>` | Develop original angles, narrative structure, active-voice edits and editorial feedback |
+| `/blog write <topic>` | Write a new blog post from scratch, with a defensible angle and narrative quality pass |\n| `/blog research-write <topic>` | Collaborative research, source-backed outlining, hooks, section drafting and feedback |\n| `/blog storycraft <topic-or-draft>` | Develop original angles, narrative structure, active-voice edits and editorial feedback |\\n| `/blog humanize <completed-draft>` | Final whole-article pass for robotic wording, repetitive patterns and natural author-voice prose |
 | `/blog rewrite <file>` | Rewrite/optimize an existing blog post |
 | `/blog analyze <file-or-url>` | Score one post (or a folder of posts) 0-100 with prioritized fixes |
 | `/blog brief <topic>` | Generate a detailed content brief |
@@ -83,7 +83,7 @@ citation outcomes.
 ## Orchestration Logic
 
 Parse the sub-command and route to the matching skill (if none is given, ask which action the user needs):
-- `write` → `blog-write` (uses storycraft principles for angle, narrative and active-voice review)\n- `research-write` / `research-writer` / `collaborative-write` → `blog-research-write`\n- `storycraft` / `original-angle` / `narrative` → `blog-storycraft`
+- `write` → `blog-write` (uses storycraft principles for angle, narrative and active-voice review)\n- `research-write` / `research-writer` / `collaborative-write` → `blog-research-write`\n- `storycraft` / `original-angle` / `narrative` → `blog-storycraft`\\n- `humanize` / `humanize-writing` / `final-polish` → `blog-humanize`
 - `rewrite` / `update` → `blog-rewrite` (with `update` in freshness-update mode)
 - `analyze` → `blog-analyze`
 - `brief` → `blog-brief`
@@ -219,7 +219,7 @@ syntax, and template-specific structure.
 
 ## Sub-Skills, Agents, and Execution Flow
 
-This package contains 31 sub-skill directories, 5 agents (`blog-researcher`, `blog-writer`, `blog-seo`, `blog-reviewer`, `blog-translator`), and built-in SVG chart generation (`blog-chart`, internal-only). Optional companion skills for live sites: `/seo`, `/seo-schema`, `/seo-geo`.
+This package contains 32 sub-skill directories, 5 agents (`blog-researcher`, `blog-writer`, `blog-seo`, `blog-reviewer`, `blog-translator`), and built-in SVG chart generation (`blog-chart`, internal-only). Optional companion skills for live sites: `/seo`, `/seo-schema`, `/seo-geo`.
 
 Before delegation, pass absolute `blog_reference_root` (`${CLAUDE_SKILL_DIR}/references`) and `blog_template_root` (`${CLAUDE_SKILL_DIR}/templates`). Agents never run Bash helpers or call skills; the orchestrator runs all scripts from an absolute `BLOG_SCRIPT_DIR` (`${CLAUDE_BLOG_SCRIPTS_DIR:-${CLAUDE_SKILL_DIR}/../../scripts}`), never from the current project's `scripts/`.
 
