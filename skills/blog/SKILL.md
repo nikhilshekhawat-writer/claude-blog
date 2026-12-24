@@ -50,7 +50,7 @@ citation outcomes.
 |---------|-------------|
 | `/blog write <topic>` | Write a new blog post from scratch, with a defensible angle and narrative quality pass |
 | `/blog research-write <topic>` | Collaborative research, source-backed outlining, hooks, section drafting and feedback |
-| `/blog storycraft <topic-or-draft>` | Develop original angles, narrative structure, active-voice edits and editorial feedback |\
+| `/blog storycraft <topic-or-draft>` | Develop original angles, narrative structure, active-voice edits and editorial feedback |
 | `/blog humanize <completed-draft>` | Final whole-article pass for robotic wording, repetitive patterns and natural author-voice prose |
 | `/blog rewrite <file>` | Rewrite/optimize an existing blog post |
 | `/blog analyze <file-or-url>` | Score one post (or a folder of posts) 0-100 with prioritized fixes |
@@ -88,7 +88,7 @@ citation outcomes.
 Parse the sub-command and route to the matching skill (if none is given, ask which action the user needs):
 - `write` → `blog-write` (uses storycraft principles for angle, narrative and active-voice review)
 - `research-write` / `research-writer` / `collaborative-write` → `blog-research-write`
-- `storycraft` / `original-angle` / `narrative` → `blog-storycraft`\
+- `storycraft` / `original-angle` / `narrative` → `blog-storycraft`
 - `humanize` / `humanize-writing` / `final-polish` → `blog-humanize`
 - `rewrite` / `update` → `blog-rewrite` (with `update` in freshness-update mode)
 - `analyze` → `blog-analyze`
