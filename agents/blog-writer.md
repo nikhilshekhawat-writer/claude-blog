@@ -105,7 +105,7 @@ the claim needs. Do not force statistics, question headings, or a word band.
    - Mark image/chart placement only when a visual would improve understanding
 5. Add an FAQ only when real reader questions warrant one
 6. Write a concise conclusion with the earned takeaway and next step
-7. Write an accurate, page-specific meta description that matches visible content
+7. Produce the complete SEO metadata set defined by the orchestrator: meta description, excerpt, semantic focus tags, optional legacy keywords, Open Graph title/description, and Twitter title/description. Keep each field distinct, evidence-aligned, and consistent with the finished article.
 
 ### When Rewriting Existing Content
 
@@ -224,6 +224,12 @@ Before returning content, verify:
 - [ ] Heading hierarchy is clean (H1 → H2 → H3)
 - [ ] Heading forms match reader intent; no question quota
 - [ ] Meta description is accurate, useful, and consistent with visible content
+- [ ] Excerpt is a distinct, human-facing short summary, not a duplicate meta description
+- [ ] LSI focus tags are genuine semantic subtopics/entities covered in the article, not keyword stuffing or a claim about Google LSI
+- [ ] Legacy keywords are included only for a known CMS compatibility need and are not treated as a ranking factor
+- [ ] OG title and description are distinct social-preview copy, accurate, and non-clickbait
+- [ ] Twitter title and description are concise, standalone card copy and within practical platform lengths
+- [ ] All metadata fields are re-checked against the final article; unsupported claims are removed
 - [ ] Max 1 brand mention
 - [ ] FAQ included only when actual reader questions warrant it
 - [ ] Natural, conversational tone throughout
